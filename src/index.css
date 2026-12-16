@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+/* HOMELAND-REAL-ESTATE/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Hero.jsx
+│   │   ├── SearchProperties.jsx
+│   │   ├── PropertyCategories.jsx
+│   │   ├── FeaturedProperties.jsx
+│   │   └── PropertyCard.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Properties.jsx
+│   │   ├── PropertyDetails.jsx
+│   │   ├── About.jsx
+│   │   ├── Services.jsx
+│   │   ├── Contact.jsx
+│   │   ├── Cart.jsx
+│   │   └── Checkout.jsx
+│   │
+│   ├── routes/
+│   │   └── AppRoutes.jsx
+│   │
+│   ├── data/
+│   │   └── Properties.js
+│   │
+│   ├── context/
+│   │   └── CartContext.jsx
+│   │
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── package.json
+└── vite.config.js */
+
+/* We'll work in stages:
+1. Complete Navbar and routing.
+2. Build the Home page from Hero to Featured Properties.
+3. Create reusable Property Cards.
+4. Build the Properties listing page.
+5. Build dynamic Property Details pages.
+6. Implement Cart functionality.
+7. Implement Checkout and simulated payment.
+8. Build the remaining pages and Footer.
+9. Test functionality, responsiveness and navigation.
+10. Push to GitHub and deploy to Vercel. */
+
+/* React Context API.
+
+
+Shared state across components.
+Adding and removing properties.
+Updating cart quantities.
+Calculating totals.
+Conditional rendering for empty and populated carts.
+Form handling and validation.
+Checkout and simulated payment flow. */
+
+/* 
+Yup comes in.
+We'll learn three things:
+1. How to install and import Yup.
+2. How to create a validation schema.
+3. How to check the submitted information against that schema. */
+
+/* That's perfectly fine for our current visual demonstration. Later, CartContext will supply the selected properties instead.
+
+B. The Remove button isn't functional yet
+
+That's expected. We'll connect it to a removeFromCart() function from CartContext. */
+
+/* We will implement that .map() logic in Cart.jsx after building CartContext.jsx.
+
+Let's put the sequence in perspective:
+Step 1: Build CartContext.jsx
+We'll create the shared cart state and functions, including:
+- addToCart() – adds a selected property.
+- removeFromCart() – removes a selected property.
+- cartItems – keeps track of selected property IDs.
+Step 2: Connect CartContext to Cart.jsx
+We'll use React's useContext() to access the cart data and functions.
+
+We'll also retrieve the complete property information from Properties.js.
+Step 3: Implement .map() in Cart.jsx
+Then we'll replace our temporary single-property code with:
+{selectedProperties.map((property) => (
+  <div key={property.id}>
+    <h3>{property.name}</h3>
+    <p>{property.location}</p>
+    <p>{property.description}</p>
+  </div>
+))}
+
+
+This will generate a property card for every selected property.
+Step 4: Implement conditional rendering
+We'll make React decide whether to display:
+- The Empty Cart section, or
+- The Populated Cart section. */
+
+/* cartItems	Keeps track of selected properties
+addToCart()	Adds a property
+removeFromCart()	Removes a property
+cartCount	Calculates the number selected
+cartTotal	Calculates the combined price
+clearCart()	Clears all selected properties when appropriate */
+
+/* 
+I don't want us to rush into writing a big block of code. We'll build it in stages:
+1. Review your complete Checkout.jsx.
+2. Understand createContext and why we need it.
+3. Create CartContext.jsx.
+4. Build addToCart() and removeFromCart().
+5. Connect the Context Provider to the application.
+6. Connect the Properties page's Add to Cart buttons.
+7. Make the navbar cart count dynamic.
+8. Replace the hardcoded values in Cart.jsx.
+9. Replace the hardcoded values in Checkout.jsx.
+10. Test the entire process.
+*/
+
+/* 
+createContext()	Creates a channel for sharing information.
+Provider	Makes the information available to other components.
+useContext()	Allows components to access the shared information.
+ */
+
+/* 
+ - cartItems holds the current list of selected property IDs.
+- setCartItems updates that list.
+- addToCart() calls setCartItems when a property is added.
+- useContext(CartContext) allows Cart.jsx to access the current cartItems value.
+ */
