@@ -140,3 +140,132 @@ useContext()	Allows components to access the shared information.
 - addToCart() calls setCartItems when a property is added.
 - useContext(CartContext) allows Cart.jsx to access the current cartItems value.
  */
+
+/* 
+ # Steps for Uploading a React Project to GitHub
+
+1. **Prepare `.gitignore`** – Ensure files like `node_modules`, `dist`, and `.env` are excluded.
+
+2. **Prepare README.md** – Add a description of the project, technologies, features, and installation instructions.
+
+3. **Create an empty GitHub repository** – Create the repository without adding another README or `.gitignore`.
+
+4. **Initialize Git:**
+   ```cmd
+   git init
+   ```
+
+5. **Check project status:**
+   ```cmd
+   git status
+   ```
+
+6. **Stage all project files:**
+   ```cmd
+   git add .
+   ```
+
+7. **Confirm staged files:**
+   ```cmd
+   git status
+   ```
+
+8. **Build the project:**
+   ```cmd
+   npm run build
+   ```
+
+9. **Commit the project:**
+   ```cmd
+   git commit -m "Initial project setup"
+   ```
+
+10. **Rename the branch to main:**
+    ```cmd
+    git branch -M main
+    ```
+
+11. **Check remote connections:**
+    ```cmd
+    git remote -v
+    ```
+
+12. **Connect the GitHub repository:**
+    ```cmd
+    git remote add origin YOUR_GITHUB_REPOSITORY_URL
+    ```
+
+13. **Verify the connection:**
+    ```cmd
+    git remote -v
+    ```
+
+14. **Push the project to GitHub:**
+    ```cmd
+    git push -u origin main
+    ```
+
+### For Future Project Updates
+
+Whenever changes are made to an existing project:
+
+```cmd
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+**Remember:**
+- Git tracks project history.
+- GitHub hosts the repository online.
+- Vercel hosts the live website.
+  */
+
+/* 
+  # Steps for Deploying a React Project to Vercel
+
+1. **Create a Vercel account:** Visit https://vercel.com and sign up using GitHub.
+
+2. **Start building:** Click the "Start Building" button.
+
+3. **Select GitHub:** Choose GitHub as your Git provider.
+
+4. **Install Vercel GitHub App:** Grant Vercel access to your GitHub account and select the project repository.
+
+5. **Import the project:** Select the HOMELAND repository and click "Import".
+
+6. **Configure project settings:**
+   - Framework Preset: Vite
+   - Root Directory: `./`
+   - Build Command: `npm run build`
+   - Output Directory: `dist`
+   - Install Command: `npm install`
+
+7. **Configure environment variables:** Add the variables from the local `.env` file individually under Environment Variables.
+   - Key: Variable name.
+   - Value: Corresponding variable value.
+   - Environment: Production and Preview.
+
+8. **Deploy the project:** Click the "Deploy" button and wait for Vercel to build and publish the website.
+
+9. **Visit the live website:** Click "Visit" to open the deployed application.
+
+10. **Test the website:** Check navigation, property details, cart, checkout and contact form.
+
+### Future Updates
+
+Whenever you push new changes to GitHub using:
+
+```cmd
+git add .
+git commit -m "Describe your changes"
+git push
+```
+
+Vercel automatically builds and deploys the updated website.
+
+**Remember:**
+- GitHub stores your project repository.
+- Vercel hosts your live website.
+- Environment variables are configured separately in Vercel.
+   */

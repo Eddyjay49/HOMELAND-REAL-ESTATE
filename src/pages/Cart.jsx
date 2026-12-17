@@ -70,50 +70,50 @@ function Cart() {
               {selectedProperties.map((property) => (
                 <div
                   key={property.id}
-                  className="border border-[#E2E8F0] rounded-xl p-4 sm:p-5"
+                  className="border border-[#E2E8F0] rounded-xl p-4 sm:p-5 flex flex-row gap-4 sm:gap-6 mb-4"
                 >
-                  <div className="flex flex-row gap-4 sm:gap-6">
-                    {/* Property image */}
-                    <div className="w-42 h-40 sm:w-52 sm:h-50 shrink-0">
-                      {/* <div className="w-24 h-24 sm:w-36 sm:h-36 shrink-0 flex-1"> */}
-                      <img
-                        src={property.image}
-                        alt={property.name}
-                        className="w-full h-full object-cover rounded-lg"
-                      />
+                  {/* <div className="flex flex-row gap-4 sm:gap-6"> */}
+                  {/* Property image */}
+                  <div className="w-40 h-38 sm:w-52 sm:h-50 shrink-0 flex-1">
+                    {/* <div className="w-24 h-24 sm:w-36 sm:h-36 shrink-0 flex-1"> */}
+                    <img
+                      src={property.image}
+                      alt={property.name}
+                      className="w-full h-full object-cover rounded-lg"
+                    />
+                  </div>
+
+                  {/* Property information */}
+                  <div className="flex-1">
+                    <div>
+                      <p className="text-sm text-[#2563EB] font-medium mb-1">
+                        {property.location}
+                      </p>
+
+                      <h3 className="text-sm sm:text-xl font-bold text-[#172554]">
+                        {property.name}
+                      </h3>
+
+                      <p className="text-[#64748B] text-xs sm:text-sm mt-1">
+                        {property.description}
+                      </p>
                     </div>
 
-                    {/* Property information */}
-                    <div className="flex-1">
-                      <div>
-                        <p className="text-sm text-[#2563EB] font-medium mb-1">
-                          {property.location}
-                        </p>
+                    {/* Property price and remove button */}
+                    <div className="flex flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 mt-5">
+                      <p className=" text-sm sm:text-lg font-bold text-[#172554]">
+                        ₦{property.price.toLocaleString("en-NG")}
+                      </p>
 
-                        <h3 className="text-lg sm:text-xl font-bold text-[#172554]">
-                          {property.name}
-                        </h3>
-
-                        <p className="text-[#64748B] text-sm mt-1">
-                          {property.description}
-                        </p>
-                      </div>
-
-                      {/* Property price and remove button */}
-                      <div className="flex flex-row sm:items-center sm:justify-between gap-2 sm:gap-3 mt-5">
-                        <p className=" text-sm sm:text-lg font-bold text-[#172554]">
-                          ₦{property.price.toLocaleString("en-NG")}
-                        </p>
-
-                        <button
-                          onClick={() => removeFromCart(property.id)}
-                          className="text-sm font-semibold text-red-600 hover:text-red-800 transition-colors text-left cursor-pointer"
-                        >
-                          Remove
-                        </button>
-                      </div>
+                      <button
+                        onClick={() => removeFromCart(property.id)}
+                        className="text-sm font-semibold text-red-600 hover:text-red-800 transition-colors text-left cursor-pointer"
+                      >
+                        Remove
+                      </button>
                     </div>
                   </div>
+                  {/* </div> */}
                 </div>
               ))}
 
