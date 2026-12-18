@@ -1,4 +1,15 @@
+import { useState } from "react";
+import properties from "../data/Properties";
+
 function SearchProperty() {
+  // Get unique cities from properties data
+  const cities = [...new Set(properties.map((property) => property.city))];
+
+  // State variables for selected filters
+  const [selectedCity, setSelectedCity] = useState("");
+  const [selectedType, setSelectedType] = useState("");
+  const [selectedPrice, setSelectedPrice] = useState("");
+
   return (
     <>
       {/* property search  */}
@@ -23,11 +34,19 @@ function SearchProperty() {
                 Location
               </label>
 
-              <input
-                type="text"
-                placeholder="Enter city or location"
+              <select
+                value={selectedCity}
+                onChange={(e) => setSelectedCity(e.target.value)}
                 className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm sm:text-base md:text-lg outline-none focus:border-blue-600"
-              />
+              >
+                <option value="">Select a city</option>
+
+                {cities.map((city) => (
+                  <option key={city} value={city}>
+                    {city}
+                  </option>
+                ))}
+              </select>
             </div>
             {/* Property Type Input */}
             <div className="mb-2">
@@ -35,7 +54,11 @@ function SearchProperty() {
                 Property Type
               </label>
 
-              <select className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm sm:text-base outline-none focus:border-blue-600">
+              <select
+                value={selectedType}
+                onChange={(e) => setSelectedType(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm sm:text-base outline-none focus:border-blue-600"
+              >
                 <option value="">Select property type</option>
                 <option value="house">House</option>
                 <option value="apartment">Apartment</option>
@@ -49,7 +72,11 @@ function SearchProperty() {
                 Price Range
               </label>
 
-              <select className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm sm:text-base outline-none focus:border-blue-600">
+              <select
+                value={selectedPrice}
+                onChange={(e) => setSelectedPrice(e.target.value)}
+                className="w-full border border-gray-300 rounded-lg px-4 py-3 text-sm sm:text-base outline-none focus:border-blue-600"
+              >
                 <option value="">Select price range</option>
                 <option value="0-20000000">Below ₦20 Million</option>
                 <option value="20000000-50000000">₦20M - ₦50M</option>

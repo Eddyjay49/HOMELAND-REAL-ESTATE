@@ -41,21 +41,23 @@ function Navbar() {
           </li>
         </ul>
 
-        {/* the cart icon */}
-        <Link to="/cart" className="relative text-2xl text-gray-700">
-          <FaShoppingCart />
-          <span className="absolute -top-2 -right-3 bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-            {cartItems.length}
-          </span>
-        </Link>
+        <div className="flex items-center gap-6">
+          {/* the cart icon */}
+          <Link to="/cart" className="relative text-2xl text-gray-700">
+            <FaShoppingCart />
+            <span className="absolute -top-2 -right-3 bg-blue-600 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              {cartItems.length}
+            </span>
+          </Link>
 
-        {/* hamburger menu */}
-        <button
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="text-2xl cursor-pointer hover:text-blue-600 transition duration-300 md:hidden"
-        >
-          {menuOpen ? <FaTimes /> : <FaBars />}
-        </button>
+          {/* hamburger menu */}
+          <button
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="text-2xl cursor-pointer hover:text-blue-600 transition duration-300 md:hidden"
+          >
+            {menuOpen ? <FaTimes /> : <FaBars />}
+          </button>
+        </div>
 
         {/* get started button. takes a user to the property page */}
         <Link
@@ -67,8 +69,8 @@ function Navbar() {
 
         {/* mobile navigation */}
         {menuOpen && (
-          <div className="absolute top-full left-0 w-full bg-white shadow-md flex flex-col items-center gap-4 py-4 md:hidden">
-            <ul className="flex flex-col items-center gap-6">
+          <div className="absolute top-full left-0 w-75 bg-white shadow-md flex flex-col items-start gap-4 py-4 px-6 md:hidden">
+            <ul className="flex flex-col items-start gap-6">
               <li>
                 <Link to="/" onClick={closeMenu}>
                   Home
