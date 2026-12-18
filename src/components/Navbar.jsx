@@ -69,7 +69,7 @@ function Navbar() {
 
         {/* mobile navigation */}
         {menuOpen && (
-          <div className="absolute top-full left-0 w-75 bg-white shadow-md flex flex-col items-start gap-4 py-4 px-6 md:hidden">
+          <div className="absolute top-full left-0 w-64 bg-white shadow-md flex flex-col items-start gap-4 py-4 px-6 md:hidden">
             <ul className="flex flex-col items-start gap-6">
               <li>
                 <Link to="/" onClick={closeMenu}>
